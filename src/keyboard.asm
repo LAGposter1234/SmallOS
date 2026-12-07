@@ -22,6 +22,7 @@ get_line:
 
     mov [si], al
     inc si
+    call programhealthcheck
     jmp .loop
 
 .backspace:

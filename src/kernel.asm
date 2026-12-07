@@ -1,6 +1,10 @@
 bits 16
 org 0
 
+%define VERSION "1.0-exbuild1"
+%define VERSIONINTMAJ 1
+%define VERSIONINTMIN 0
+
 kernel_start:
     cli
 
@@ -81,6 +85,11 @@ kernel_start:
     mov cx, yeild_handler
     call register_interrupt
 
+    mov ax, 2Dh
+    mov bx, 1000h
+    mov cx, kerndetail_handler
+    call register_interrupt
+
     ; load basic
 
     mov ax, 2000h
@@ -111,8 +120,6 @@ kernel_start:
 exit_handler:
     mov ax, 1000h
     mov ds, ax
-    mov ax, 3
-    int 10h
     jmp kernel_start.os
 
 print_handler:
@@ -178,6 +185,9 @@ yeild_handler:
     call programhealthcheck
     iret
 
+%include "memory.asm"
+%include "panic.asm"
+%include "kerndetail.asm"
 %include "programhealthcheck.asm"
 %include "keyboard.asm"
 %include "interrupt.asm"
@@ -324,7 +334,7 @@ cold_reboot:
     ; Wait until the keyboard controller can accept a command
 .wait:
     in      al, 0x64
-    test    al, 0x02          ; input buffer full?
+    test    al, 0x02
     jnz     .wait
 
     ; Pulse the CPU reset line
@@ -340,10 +350,10 @@ kernel_boot_msg:
     db "SmallOS Kernel Booted!", 0Dh, 0Ah, 0
 
 kernel_version:
-    db "SmallOS 0.14", 0Dh, 0Ah, 0
+    db "SmallOS ", VERSION, 0Dh, 0Ah, 0
 
 shell_prefix:
-    db "SmallSH> ", 0
+    db "ssh# ", 0
 
 line_buffer:
     times 128 db 0
@@ -361,5 +371,12 @@ cmd_ver:
     db "version", 0
 cmd_dir:
     db "ls", 0
+screen_backup:
+    times 4000 db 0
+screen_cursor:
+.x:
+db 0
+.y:
+db 0
 
-times (16*512)-($-$$) db 0
+times (32*512)-($-$$) db 0

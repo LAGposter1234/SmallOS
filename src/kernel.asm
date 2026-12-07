@@ -71,6 +71,16 @@ kernel_start:
     mov cx, sfs_writefile_handler
     call register_interrupt
 
+    mov ax, 2Bh
+    mov bx, 1000h
+    mov cx, print_colour_handler
+    call register_interrupt
+
+    mov ax, 2Ch
+    mov bx, 1000h
+    mov cx, yeild_handler
+    call register_interrupt
+
     ; load basic
 
     mov ax, 2000h
@@ -101,29 +111,37 @@ kernel_start:
 exit_handler:
     mov ax, 1000h
     mov ds, ax
+    mov ax, 3
+    int 10h
     jmp kernel_start.os
 
 print_handler:
+    call programhealthcheck
     call print_msg
     iret
 
 get_line_handler:
+call programhealthcheck
     call get_line
     iret
 
 read_sector_handler:
+call programhealthcheck
     call read_sector
     iret
 
 write_sector_handler:
+call programhealthcheck
     call write_sector
     iret
 
 get_char_handler:
+call programhealthcheck
     call get_char
     iret
 
 clear_handler:
+call programhealthcheck
     mov ax, 0B800h
     mov es, ax
     xor di, di
@@ -138,16 +156,29 @@ clear_handler:
     iret
 
 htoi_handler:
+call programhealthcheck
     call htoi
     iret
 itoh_handler:
+call programhealthcheck
     call itoh
     iret
 
 sfs_writefile_handler:
+call programhealthcheck
     call sfs_write_file_string
     iret
 
+print_colour_handler:
+call programhealthcheck
+    call print_msg_colour
+    iret
+
+yeild_handler:
+    call programhealthcheck
+    iret
+
+%include "programhealthcheck.asm"
 %include "keyboard.asm"
 %include "interrupt.asm"
 %include "command.asm"
@@ -166,6 +197,47 @@ print_msg:
     int 0x10
     inc si
     jmp .start
+.done:
+    ret
+
+; arg1 - si
+; colour - bl
+print_msg_colour:
+.start:
+    mov al, [si]
+    cmp al, 0
+    je .done
+    cmp al, 0Ah
+    je .newline
+    ; it is not 0
+    ; print the character in al
+    push cx
+    mov ah, 0x09
+    mov bh, 0
+    mov cx, 1
+    int 0x10
+    pop cx
+    ; advance cursor
+    mov ah, 0x03
+    mov bh, 0
+    int 0x10
+    inc dl
+    mov ah, 0x02
+    int 0x10
+    inc si
+    jmp .start
+
+.newline:
+    push ax
+    mov ah, 0x0E
+    mov al, 0x0D
+    int 0x10
+    mov al, 0x0A
+    int 0x10
+    pop ax
+    inc si
+    jmp .start
+
 .done:
     ret
 
@@ -268,7 +340,7 @@ kernel_boot_msg:
     db "SmallOS Kernel Booted!", 0Dh, 0Ah, 0
 
 kernel_version:
-    db "SmallOS 0.10", 0Dh, 0Ah, 0
+    db "SmallOS 0.14", 0Dh, 0Ah, 0
 
 shell_prefix:
     db "SmallSH> ", 0

@@ -15,4 +15,5 @@ register_interrupt:
 
     pop si
     pop es
+    sti
     ret

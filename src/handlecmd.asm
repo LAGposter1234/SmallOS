@@ -58,15 +58,14 @@ handle_command:
     int 22h
     int 21h
 
-.file:
+    .file:
     call sfs_exec_file
-    ; jc .fileerror ; dont uncomment this it kinda breaks it i dont fucking know why
+    ; jc .fileerror
 
-    mov ax, [sfs_buffer + 32]
-    mov [file_jump + 2], ax
-    jmp far [file_jump]
+    call load_executable
+    jmp .fileerror
 
-.fileerror:
+    .fileerror:
     mov si, exec_error
     int 22h
     int 21h

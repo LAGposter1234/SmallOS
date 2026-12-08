@@ -1,7 +1,7 @@
 bits 16
 org 0
 
-%define VERSION "1.0-exbuild1"
+%define VERSION "1.0-exbuild2"
 %define VERSIONINTMAJ 1
 %define VERSIONINTMIN 0
 
@@ -185,6 +185,7 @@ yeild_handler:
     call programhealthcheck
     iret
 
+%include "loader.asm"
 %include "memory.asm"
 %include "panic.asm"
 %include "kerndetail.asm"

@@ -1,0 +1,12 @@
+sos format:
+
+[MAGIC] 3 bytes (S O S)
+[VERSION] 1 byte (X.X)
+-- code segment --
+[S32 usage?] 1 byte (does this program use the Small32 ABI) (This is for forward compatability)
+[Preferred VGA mode] 2 bytes
+[Image size] 2 bytes
+[RAW IMAGE]
+-- data segment --
+[Data size]
+[RAW DATA]

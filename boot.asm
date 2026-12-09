@@ -29,7 +29,7 @@ start:
 
     jc error ; jump if error
 
-    jmp 0x1000:0x0000
+    jmp enter_unreal
 
     jmp $
 
@@ -53,6 +53,44 @@ print_msg:
     jmp .start
 .done:
     ret
+
+enter_unreal:
+    cli
+
+    in al, 92h
+    or al, 02h
+    and al, 0FEh
+    out 92h, al
+
+    lgdt [gdtr]
+
+    mov eax, cr0
+    or eax, 1
+    mov cr0, eax
+    jmp 08h:pm_entry
+
+bits 16
+    pm_entry:
+    mov ax, 10h
+    mov fs, ax
+    mov eax, cr0
+    and eax, 0FFFFFFFEh
+    mov cr0, eax
+    jmp 0000h:rm_entry
+
+    rm_entry:
+    jmp 1000h:0000h
+
+    align 8
+    gdt:
+    dq 0
+    dq 0x008F9A000000FFFF
+    dq 0x008F92000000FFFF
+    gdt_end:
+
+    gdtr:
+    dw gdt_end - gdt - 1
+    dd gdt
 
 boot_msg:
     db "SmallOS Booting...", 0Dh, 0Ah, 0

@@ -15,12 +15,12 @@ cmp byte [es:1], 'O'
 jne .invalid
 cmp byte [es:2], 'S'
 jne .invalid
-cmp byte [es:s32_offset], 0 ; check if the program is compliant with this kernels features
-jne .unsupported
+cmp byte [es:s32_offset], 1 ; check if the wants S32
+jne .nosets32
 
-cmp word [es:vga_offset], 0003h
-jne .unsupported
+call SMALL32__SETMODE
 
+.nosets32:
 mov cx, [es:size_offset] ; calculate the jump address,
 add cx, image_offset
 

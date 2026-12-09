@@ -1,7 +1,7 @@
 bits 16
 org 0
 
-%define VERSION "1.0-exbuild2"
+%define VERSION "1.0-exbuild3"
 %define VERSIONINTMAJ 1
 %define VERSIONINTMIN 0
 
@@ -90,14 +90,10 @@ kernel_start:
     mov cx, kerndetail_handler
     call register_interrupt
 
-    ; load basic
-
-    mov ax, 2000h
-    mov es, ax
-    mov ax, 17
-    mov bx, 0
-    mov cx, 16
-    call read_sectors
+    mov ax, 30h
+    mov bx, 1000h
+    mov cx, small32_handler
+    call register_interrupt
 
     .os:
 
@@ -120,6 +116,7 @@ kernel_start:
 exit_handler:
     mov ax, 1000h
     mov ds, ax
+    call SMALL32__EXIT
     jmp kernel_start.os
 
 print_handler:
@@ -185,6 +182,35 @@ yeild_handler:
     call programhealthcheck
     iret
 
+small32_handler:
+; ah is command
+
+cmp ah, 00h
+je .setpx
+cmp ah, 01h
+je .drawchr
+cmp ah, 02h
+je .drawtxt
+
+iret
+
+.setpx:
+mov si, small32notactivestr
+int 22h
+iret
+.drawchr:
+call SMALL32__DRAWCHAR
+iret
+.drawtxt:
+call SMALL32__DRAWTEXT
+iret
+.nosmall32:
+mov si, small32notactivestr
+int 22h
+int 21h
+
+%include "font.asm"
+%include "vga.asm"
 %include "loader.asm"
 %include "memory.asm"
 %include "panic.asm"
@@ -379,5 +405,8 @@ screen_cursor:
 db 0
 .y:
 db 0
+
+small32notactivestr:
+    db "A program has tried to envoke the Small32 ABI when it is inactive. We took it to the firing squad.", 0Dh, 0Ah, 0
 
 times (32*512)-($-$$) db 0

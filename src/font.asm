@@ -1,0 +1,109 @@
+FONT:
+; 0x20 - 0x2F
+db 00h,00h,00h,00h,00h ; Space
+db 00h,00h,17h,00h,00h ; !
+db 00h,03h,00h,03h,00h ; "
+db 0Ah,1Fh,0Ah,1Fh,0Ah ; #
+db 12h,15h,1Fh,15h,09h ; $
+db 13h,0Bh,04h,1Ah,19h ; %
+db 0Dh,12h,15h,08h,14h ; &
+db 00h,00h,03h,00h,00h ; '
+db 00h,0Eh,11h,00h,00h ; (
+    db 00h,00h,11h,0Eh,00h ; )
+    db 00h,05h,02h,05h,00h ; *
+    db 04h,04h,1Fh,04h,04h ; +
+    db 00h,10h,08h,00h,00h ; ,
+db 04h,04h,04h,04h,04h ; -
+db 00h,18h,18h,00h,00h ; .
+db 10h,08h,04h,02h,01h ; /
+
+; 0x30 - 0x3F
+db 0Eh,11h,15h,11h,0Eh ; 0
+db 00h,12h,1Fh,10h,00h ; 1
+db 00h,1Dh,15h,15h,17h ; 2
+db 00h,11h,15h,15h,0Eh ; 3
+db 00h,07h,04h,04h,1Fh ; 4
+db 00h,17h,15h,15h,09h ; 5
+db 00h,1Fh,15h,15h,1Dh ; 6
+db 00h,03h,19h,05h,03h ; 7
+db 00h,0Ah,15h,15h,0Ah ; 8
+db 00h,02h,15h,15h,0Eh ; 9
+db 00h,00h,12h,00h,00h ; :
+db 00h,08h,1Ah,00h,00h ; ;
+db 00h,04h,0Ah,11h,00h ; <
+db 00h,0Ah,0Ah,0Ah,0Ah ; =
+db 00h,11h,0Ah,04h,00h ; >
+db 00h,01h,15h,05h,02h ; ?
+
+; 0x40 - 0x4F
+db 0Eh,11h,15h,05h,06h ; @
+db 00h,1Fh,05h,05h,1Fh ; A
+db 00h,1Fh,15h,15h,0Eh ; B
+db 0Eh,11h,11h,11h,00h ; C
+db 00h,1Fh,11h,11h,0Eh ; D
+db 00h,1Fh,15h,15h,11h ; E
+db 00h,1Fh,05h,05h,01h ; F
+db 00h,0Eh,11h,15h,1Dh ; G
+db 00h,1Fh,04h,04h,1Fh ; H
+db 00h,11h,1Fh,11h,00h ; I
+db 00h,18h,10h,10h,1Fh ; J
+db 00h,1Fh,04h,0Ah,11h ; K
+db 00h,1Fh,10h,10h,10h ; L
+db 1Fh,02h,0Ch,02h,1Fh ; M
+db 00h,1Fh,06h,0Ch,1Fh ; N
+db 00h,0Eh,11h,11h,0Eh ; O
+
+; 0x50 - 0x5F
+db 00h,1Fh,05h,05h,02h ; P
+db 00h,0Eh,15h,19h,1Eh ; Q
+db 00h,1Fh,05h,0Dh,12h ; R
+db 00h,12h,15h,15h,09h ; S
+db 01h,01h,1Fh,01h,01h ; T
+db 00h,0Fh,10h,10h,0Fh ; U
+db 03h,0Ch,10h,0Ch,03h ; V
+db 0Fh,10h,0Ch,10h,0Fh ; W
+db 11h,0Ah,04h,0Ah,11h ; X
+db 01h,02h,1Ch,02h,01h ; Y
+db 00h,19h,15h,13h,11h ; Z
+db 00h,1Fh,11h,11h,00h ; [
+db 01h,02h,04h,08h,10h ; \
+db 00h,11h,11h,1Fh,00h ; ]
+db 00h,02h,01h,02h,00h ; ^
+db 10h,10h,10h,10h,10h ; _
+
+; 0x60 - 0x6F
+db 00h,01h,02h,00h,00h ; `
+db 00h,08h,1Ah,1Ah,1Ch ; a
+db 00h,1Fh,14h,14h,08h ; b
+db 00h,0Ch,12h,12h,12h ; c
+db 00h,08h,14h,14h,1Fh ; d
+db 00h,0Ch,16h,16h,14h ; e
+db 00h,04h,1Eh,05h,01h ; f
+db 00h,0Ch,12h,1Ah,08h ; g
+db 00h,1Fh,04h,04h,18h ; h
+db 00h,14h,14h,1Dh,10h ; i
+db 00h,18h,10h,10h,1Dh ; j
+db 00h,1Fh,08h,0Ch,10h ; k
+db 00h,11h,1Fh,10h,00h ; l
+db 1Eh,02h,1Eh,02h,1Ch ; m
+db 00h,1Eh,02h,02h,1Ch ; n
+db 00h,0Ch,12h,12h,0Ch ; o
+
+; 0x70 - 0x7E
+db 00h,1Eh,0Ah,0Ah,04h ; p
+db 00h,04h,0Ah,0Ah,1Eh ; q
+db 00h,1Ch,02h,02h,02h ; r
+db 00h,14h,1Eh,1Ah,0Ah ; s
+db 00h,04h,0Fh,14h,10h ; t
+db 00h,0Eh,10h,10h,1Eh ; u
+db 00h,06h,18h,18h,06h ; v
+db 0Eh,10h,0Eh,10h,0Eh ; w
+db 00h,12h,0Ch,0Ch,12h ; x
+db 00h,02h,14h,1Ch,02h ; y
+db 00h,12h,1Ah,16h,12h ; z
+db 00h,04h,1Fh,11h,11h ; {
+db 00h,00h,1Fh,00h,00h ; |
+db 00h,11h,11h,1Fh,04h ; }
+db 00h,01h,03h,02h,02h ; ~
+
+FONT_END:

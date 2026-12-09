@@ -3,8 +3,8 @@ org 0
 
 db "SOS"
 db 1
-db 0
-dw 0003h
+db 1
+dw 0000h
 dw image_end - image
 
 image:
@@ -12,14 +12,23 @@ start:
 push cs
 pop ds
 
-mov si, msg
-int 22h
+mov ah, 02h         ; DRAWTEXT
+mov si, message
+mov bx, 10          ; X
+mov dx, 10          ; Y
+int 30h
+
+loop:
+int 2Ch
+jmp loop
+
 int 21h
 
 image_end:
 dw data_end - data
 
 data:
-msg db "Hello, World!", 0dh, 0ah, 0
+
+message db "Hello, World!", 0
 
 data_end:

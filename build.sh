@@ -1,9 +1,7 @@
 #!/bin/bash
 
-mkdir -p build/
-
 nasm -f bin boot.asm -o boot.bin
-nasm -f bin src/kernel.asm -I src/ -o kernel.bin
+nasm -f bin src/KERNEL.asm -I src/ -o kernel.bin
 
 rm sfs/*
 

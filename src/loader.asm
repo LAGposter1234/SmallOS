@@ -7,22 +7,14 @@ size_offset equ 7
 image_offset equ 9
 
 load_executable: ; int load_executable(void)
-mov ax, 5000h    ; i dont know why i have this here
-mov es, ax
 cmp byte [es:0], 'S' ; check for magic
 jne .invalid
 cmp byte [es:1], 'O'
 jne .invalid
 cmp byte [es:2], 'S'
 jne .invalid
-
-.nosets32:
 mov cx, [es:size_offset] ; calculate the jump address,
 add cx, image_offset
-
-; mov si, running_str
-; int 22h
-
 pop ax ; discard the return address,
 push es ; and jump to the program.
 push word image_offset

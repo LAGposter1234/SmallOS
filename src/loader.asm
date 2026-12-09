@@ -15,10 +15,6 @@ cmp byte [es:1], 'O'
 jne .invalid
 cmp byte [es:2], 'S'
 jne .invalid
-cmp byte [es:s32_offset], 1 ; check if the wants S32
-jne .nosets32
-
-call SMALL32__SETMODE
 
 .nosets32:
 mov cx, [es:size_offset] ; calculate the jump address,

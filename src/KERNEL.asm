@@ -1,7 +1,7 @@
 bits 16
 org 0
 
-%define VERSION "1.0-exbuild3"
+%define VERSION "1.0-exbuild4"
 %define VERSIONINTMAJ 1
 %define VERSIONINTMIN 0
 
@@ -90,10 +90,10 @@ kernel_start:
     mov cx, kerndetail_handler
     call register_interrupt
 
-    mov ax, 30h
-    mov bx, 1000h
-    mov cx, small32_handler
-    call register_interrupt
+;     mov ax, 30h
+;     mov bx, 1000h
+;     mov cx, small32_handler
+;     call register_interrupt
 
     .os:
 
@@ -209,8 +209,6 @@ mov si, small32notactivestr
 int 22h
 int 21h
 
-%include "font.asm"
-%include "vga.asm"
 %include "loader.asm"
 %include "memory.asm"
 %include "panic.asm"

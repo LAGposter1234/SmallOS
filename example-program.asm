@@ -3,7 +3,7 @@ org 0
 
 db "SOS"
 db 1
-db 1
+db 0
 dw 0000h
 dw image_end - image
 
@@ -12,15 +12,8 @@ start:
 push cs
 pop ds
 
-mov ah, 02h         ; DRAWTEXT
 mov si, message
-mov bx, 10          ; X
-mov dx, 10          ; Y
-int 30h
-
-loop:
-int 2Ch
-jmp loop
+int 22h
 
 int 21h
 

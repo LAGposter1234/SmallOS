@@ -1,8 +1,6 @@
-;input:
 ;ax = error
 
 s32_offset equ 4
-vga_offset equ 5
 size_offset equ 7
 image_offset equ 9
 
@@ -13,12 +11,21 @@ cmp byte [es:1], 'O'
 jne .invalid
 cmp byte [es:2], 'S'
 jne .invalid
+
+cmp byte [es:s32_offset], 0
+jne .enables32
+
+.run:
 mov cx, [es:size_offset] ; calculate the jump address,
 add cx, image_offset
 pop ax ; discard the return address,
-push es ; and jump to the program.
+push es ; and jump to the program. in a really weird way because some website said it was faster
 push word image_offset
 retf
+
+.enables32:
+call SMALL32__SETMODE
+jmp .run
 
 .invalid:
 mov ax, 1

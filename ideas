@@ -1,0 +1,14 @@
+1. psudo-multitasking
+a process could call an execreturn syscall
+mov si, filename
+int 2Eh
+then, SmallOS saves the program to disk
+and sets an execreturn flag.
+it then loads the desired program and runs it.
+when that returns, SmallOS sees the execreturn flag,
+reloads the program from disk,
+reloads the programs registers and IP,
+and resumes execution.
+
+this avoids killing the process
+and could even lead to making a process juggler

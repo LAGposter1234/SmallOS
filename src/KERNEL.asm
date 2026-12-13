@@ -1,7 +1,7 @@
 bits 16
 org 0
 
-%define VERSION "1.0-exbuild4"
+%define VERSION "1.0"
 %define VERSIONINTMAJ 1
 %define VERSIONINTMIN 0
 
@@ -90,11 +90,6 @@ kernel_start:
     mov cx, kerndetail_handler
     call register_interrupt
 
-;     mov ax, 30h
-;     mov bx, 1000h
-;     mov cx, small32_handler
-;     call register_interrupt
-
     .os:
 
     mov si, shell_prefix
@@ -116,6 +111,7 @@ kernel_start:
 exit_handler:
     mov ax, 1000h
     mov ds, ax
+    call SMALL32__EXIT
     jmp kernel_start.os
 
 print_handler:
@@ -181,33 +177,11 @@ yeild_handler:
     call programhealthcheck
     iret
 
-; small32_handler:
-; ; ah is command
-;
-; cmp ah, 00h
-; je .setpx
-; cmp ah, 01h
-; je .drawchr
-; cmp ah, 02h
-; je .drawtxt
-;
-; iret
-;
-; .setpx:
-; mov si, small32notactivestr
-; int 22h
-; iret
-; .drawchr:
-; call SMALL32__DRAWCHAR
-; iret
-; .drawtxt:
-; call SMALL32__DRAWTEXT
-; iret
-; .nosmall32:
-; mov si, small32notactivestr
-; int 22h
-; int 21h
+.done:
+iret
 
+
+%include "vga.asm"
 %include "loader.asm"
 %include "memory.asm"
 %include "panic.asm"
